@@ -92,13 +92,12 @@ describe('configuration and sign-in', () => {
     const sb = fakeClient()
     setSupabaseForTests(sb as never)
     render(<App />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Create account' }))
-    fireEvent.change(screen.getByLabelText('Name (optional)'), { target: { value: 'Ada' } })
+    fireEvent.click(await screen.findByRole('button', { name: 'Create an account' }))
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ada@example.test' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'long-enough-pw' } })
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }))
     await waitFor(() => expect(sb.auth.signUp).toHaveBeenCalled())
-    expect(sb.auth.signUp.mock.calls[0][0].options.data.display_name).toBe('Ada')
+    expect(sb.auth.signUp.mock.calls[0][0].options.data).toBeUndefined()
   })
 })
 
@@ -151,7 +150,7 @@ describe('members', () => {
   }
 
   it('hides member management from non-admins', async () => {
-    setSupabaseForTests(membersClient('researcher') as never)
+    setSupabaseForTests(membersClient('viewer') as never)
     window.history.pushState({}, '', '/orgs/o1/members')
     render(<App />)
     expect(await screen.findByText('Org One: members')).toBeTruthy()
