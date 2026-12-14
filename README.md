@@ -19,6 +19,7 @@ Their starter materials are unchanged: `docs/01_technical_briefs/` … `docs/05_
 | Item | Where |
 |---|---|
 | Working prototype | https://ai4elections-4d9a.vercel.app (API: https://ai4elections.vercel.app) |
+| Demo video (under 3 minutes) | https://www.loom.com/share/a3ffe3160feb402c8fafb66e3f3d60eb |
 | Problem statement | [`docs/submission/PROBLEM_STATEMENT.md`](docs/submission/PROBLEM_STATEMENT.md) |
 | Methodology and evidence | [`docs/submission/EVALUATION_REPORT.md`](docs/submission/EVALUATION_REPORT.md), [`docs/methodology.md`](docs/methodology.md) |
 | Model / system card | [`docs/submission/MODEL_CARD.md`](docs/submission/MODEL_CARD.md) |
